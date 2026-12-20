@@ -1,0 +1,31 @@
+U-TRADING — ANDROID APK DERLEME VE KURULUM REHBERI
+===================================================
+
+Bu paket, U-Trading teknik analiz uygulamasinin tam Android projesini,
+U-Trading uygulama ikonlarini ve coklu borsa (Binance, OKX, Bybit, BIST,
+OANDA, FXCM, FOREXCOM) destekli guncel arayuzu icerir.
+
+YONTEM 1: BILGISAYARA PROGRAM KURMADAN BULUTTA APK OLUSTURMA (EN KOLAY)
+-----------------------------------------------------------------------
+1. GitHub'da (github.com) ucretsiz yeni bir depo (repository) olusturun.
+2. Bu ZIP icindeki tum dosya ve klasorleri (gizli .github klasoru dahil)
+   depoya yukleyin.
+3. Deponun ust menusunden "Actions" sekmesine girin.
+4. "Build U-Trading APK" is akisini secip "Run workflow" tusuna basin.
+5. ~2 dakika sonra sayfanin altindaki "Artifacts" bolumunden
+   "U-Trading-APK" dosyasini indirin, icindeki app-debug.apk dosyasini
+   telefonunuza atip kurun.
+
+YONTEM 2: ANDROID STUDIO ILE APK DERLEME
+----------------------------------------
+1. Android Studio'yu acip "Open" secenegi ile bu klasoru secin.
+2. Gradle senkronizasyonu tamamlandiktan sonra ust menuden:
+   Build > Build Bundle(s) / APK(s) > Build APK(s)
+3. Olusan APK yolu: app/build/outputs/apk/debug/app-debug.apk
+
+YONTEM 3: HEMEN TELEFONDA UYGULAMA GIBI KULLANMA (PWA)
+------------------------------------------------------
+"pwa" klasorundeki dosyalari (index.html, manifest.json, icon-192.png,
+icon-512.png) herhangi bir statik barindirmaya (GitHub Pages / Netlify)
+yukleyip Chrome'dan actiginizda "Ana Ekrana Ekle" ile tam ekran uygulama
+olarak hemen kullanabilirsiniz.
