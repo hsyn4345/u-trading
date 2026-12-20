@@ -24,10 +24,17 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
-        run: gradle assembleDebug
+        run: |
+          SETTINGS=$(find . -name "settings.gradle" | head -n 1)
+          if [ -z "$SETTINGS" ]; then
+            echo "HATA: settings.gradle depoda bulunamadi. Lutfen app, build.gradle ve settings.gradle dosyalarini yukleyin."
+            exit 1
+          fi
+          cd "$(dirname "$SETTINGS")"
+          gradle assembleDebug
 
       - name: Upload U-Trading APK
         uses: actions/upload-artifact@v4
         with:
           name: U-Trading-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: '**/app-debug.apk'
